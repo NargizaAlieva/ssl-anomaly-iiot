@@ -47,7 +47,7 @@ def scores(model, X, device, batch=512):
 def run(name, args, device):
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
-    d = np.load(os.path.join(DATA_DIR, f"cwru_{name}.npz"))
+    d = np.load(os.path.join(DATA_DIR, f"{args.dataset}_{name}.npz"))
     X_train, X_val, X_mon, X_test = prepare(d, args.model, args.norm)
     loader = DataLoader(TensorDataset(X_train), batch_size=args.batch, shuffle=True)
 
@@ -110,6 +110,7 @@ def main():
     p.add_argument("--latent", type=int, default=64)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default=None)
+    p.add_argument("--dataset", choices=["cwru", "dcase"], default="cwru")
     args = p.parse_args()
     args.out = args.out or os.path.join("results", f"{args.model}_ae_{args.norm}")
 

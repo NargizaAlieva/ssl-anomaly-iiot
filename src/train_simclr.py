@@ -34,7 +34,7 @@ def val_loss(model, X, args, device):
 def run(name, args, device):
     torch.manual_seed(args.seed)
     np.random.seed(args.seed)
-    d = np.load(os.path.join(DATA_DIR, f"cwru_{name}.npz"))
+    d = np.load(os.path.join(DATA_DIR, f"{args.dataset}_{name}.npz"))
     X_train, X_val, X_mon, X_test = prepare(d, "conv", args.norm)
     loader = DataLoader(TensorDataset(X_train), batch_size=args.batch, shuffle=True, drop_last=True)
 
@@ -109,6 +109,7 @@ def main():
     p.add_argument("--k", type=int, default=5)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default=None)
+    p.add_argument("--dataset", choices=["cwru", "dcase"], default="cwru")
     args = p.parse_args()
     args.out = args.out or os.path.join("results", f"simclr_{args.norm}")
 
