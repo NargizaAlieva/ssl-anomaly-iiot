@@ -23,6 +23,11 @@ class Detector:
         self.recent = collections.deque(maxlen=m)
         self.n, self.alarm, self.count = n, False, 0
 
+    def reset(self):
+        self.buffer = np.zeros(0, dtype=np.float32)
+        self.recent.clear()
+        self.alarm = False
+
     def feed(self, samples, t_pub, source):
         self.buffer = np.concatenate([self.buffer, np.asarray(samples, dtype=np.float32)])
         results = []
@@ -81,6 +86,7 @@ def main():
             if log:
                 summary(log, args.log)
                 log.clear()
+            det.reset()
             return
         for r in det.feed(data["x"], data["t_pub"], data["source"]):
             log.append(r)
