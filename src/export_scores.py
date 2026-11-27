@@ -37,7 +37,7 @@ def main():
         model = load_model(args.model, pt, device, args.width, args.latent)
 
         if args.model == "simclr":
-            bank = embed(model, X_train, device)          # "memory of normal"
+            bank = embed(model, X_train, device)
             s_val = knn_scores(bank, embed(model, X_val, device), args.k)
             s_test = knn_scores(bank, embed(model, X_test, device), args.k)
         else:

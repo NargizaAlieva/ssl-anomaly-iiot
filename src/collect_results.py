@@ -32,7 +32,7 @@ def main():
 
     long_rows = []
     for metric in METRICS:
-        # one row per (method, seed), one column per scenario
+
         per_seed = df.pivot_table(index=["method", "seed"], columns="scenario", values=metric)
         per_seed = per_seed.reindex(columns=SCENARIOS)
         per_seed["LOLO_mean"] = per_seed[LOLO].mean(axis=1, skipna=False)

@@ -4,3 +4,4 @@ data/raw/
 __pycache__/
 *.pt
 .ipynb_checkpoints/
+deploy/
