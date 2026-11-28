@@ -110,7 +110,7 @@ def main():
     p.add_argument("--latent", type=int, default=64)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default=None)
-    p.add_argument("--dataset", choices=["cwru", "dcase"], default="cwru")
+    p.add_argument("--dataset", choices=["cwru", "dcase", "ims"], default="cwru")
     args = p.parse_args()
     args.out = args.out or os.path.join("results", f"{args.model}_ae_{args.norm}")
 

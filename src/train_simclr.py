@@ -109,7 +109,7 @@ def main():
     p.add_argument("--k", type=int, default=5)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", default=None)
-    p.add_argument("--dataset", choices=["cwru", "dcase"], default="cwru")
+    p.add_argument("--dataset", choices=["cwru", "dcase", "ims"], default="cwru")
     args = p.parse_args()
     args.out = args.out or os.path.join("results", f"simclr_{args.norm}")
 
