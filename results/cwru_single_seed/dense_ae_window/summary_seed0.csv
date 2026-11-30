@@ -1,0 +1,8 @@
+auc,far,tpr,model,norm,scenario,seed,best_epoch,epochs_run,convergence_epoch,train_time_s
+1.0,0.0,1.0,dense,window,S1,0,33,43,1,0.9
+0.9999421430224484,1.0,1.0,dense,window,S2,0,33,43,1,0.8
+1.0,0.014950166112956811,1.0,dense,window,S3,0,9,19,1,2.0
+1.0,1.0,1.0,dense,window,LOLO0,0,9,19,1,1.4
+1.0,1.0,1.0,dense,window,LOLO1,0,11,21,1,1.3
+1.0,1.0,1.0,dense,window,LOLO2,0,13,23,1,1.4
+1.0,1.0,1.0,dense,window,LOLO3,0,9,19,1,1.2

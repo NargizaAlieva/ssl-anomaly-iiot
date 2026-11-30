@@ -1,0 +1,2 @@
+auc,far,tpr,model,norm,scenario,seed,best_epoch,epochs_run,convergence_epoch,train_time_s
+0.6050648409631391,0.2655172413793103,0.4193965517241379,lstm,window,B0S,0,100,100,101,27.6
