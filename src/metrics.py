@@ -11,4 +11,4 @@ def evaluate(s_val, s_test, y_test, pct=99):
 def convergence_epoch(auc_history, ref, frac=0.95):
     target = 0.5 + frac * (ref - 0.5)
     below = [epoch for epoch, auc in enumerate(auc_history, start=1) if auc < target]
-    return below[-1] + 1 if below else 1
+    return min(below[-1] + 1, len(auc_history)) if below else 1
